@@ -28,6 +28,12 @@ APK chính thức cho **điện thoại Android** của AuraFlix (cài song song
 - **Phải gỡ app cũ trước khi cài** vì đổi chữ ký; dữ liệu cục bộ sẽ mất.
 - Xem chi tiết: [`docs/RELEASE_NOTES_mobile_v1.3.1.md`](docs/RELEASE_NOTES_mobile_v1.3.1.md) và [`CAST.md`](CAST.md)
 
+## Mã Downloader
+
+Mã rút gọn: **`6988906`** (hoặc `aftv.news/6988906`).
+
+> Mã này trỏ tới APK **AuraFlix TV** để cài trên TV box. Trên điện thoại, hãy tải APK Mobile ở mục **Releases** bên dưới.
+
 ## Cài đặt
 
 1. Tải APK ở mục **Releases**.
