@@ -12,6 +12,7 @@ APK chính thức cho **điện thoại Android** của AuraFlix (cài song song
 
 | Phiên bản | APK | Dung lượng |
 |---|---|---|
+| 1.3.0 | `AuraFlixMobile-1.3.0.apk` | 3.16 MB |
 | 1.2.0 | `AuraFlixMobile-1.2.0.apk` | 3.16 MB |
 | 1.1.0 | `AuraFlixMobile-1.1.0.apk` | 3.13 MB |
 | 1.0.3 | `AuraFlixMobile-1.0.3.apk` | 3.07 MB |
@@ -19,11 +20,14 @@ APK chính thức cho **điện thoại Android** của AuraFlix (cài song song
 | 1.0.1 | `AuraFlixMobile-1.0.1.apk` | 3.07 MB |
 | 1.0.0 | `AuraFlixMobile-1.0.0.apk` | 3.07 MB |
 
-## Có gì mới ở v1.1.0
+## Có gì mới ở v1.3.0
 
-- Điều khiển **AuraFlix TV** trong cùng Wi-Fi: tự tìm TV, ghép cặp bằng PIN, chọn phim và phát trên TV.
-- Thanh mini "Đang phát trên TV" + bộ điều khiển (phát/tạm dừng, tua ±10 s, chọn tập, dừng)
-- Xem chi tiết: [`docs/RELEASE_NOTES_v1.1.0.md`](docs/RELEASE_NOTES_v1.1.0.md) và [`CAST.md`](CAST.md)
+- **Tự kết nối lại TV đã lưu khi mở app** bằng token; không hỏi PIN nếu thiết bị còn trong danh sách.
+- **Nhớ nhiều TV**, màn *Kết nối TV* có mục **TV đã lưu** để chọn lại hoặc xoá.
+- TV đổi IP: tự quét LAN và khớp theo ID thiết bị.
+- TV xoá thiết bị/đổi PIN: báo rõ và cho nhập PIN lại.
+- Sửa lỗi nhập IP thủ công (`/info` luôn trả rỗng trước đây).
+- Xem chi tiết: [`docs/RELEASE_NOTES_v1.3.0.md`](docs/RELEASE_NOTES_v1.3.0.md) và [`CAST.md`](CAST.md)
 
 ## Cài đặt
 
@@ -34,7 +38,7 @@ APK chính thức cho **điện thoại Android** của AuraFlix (cài song song
 Hoặc qua ADB:
 
 ```bash
-adb install -r AuraFlixMobile-1.2.0.apk
+adb install -r AuraFlixMobile-1.3.0.apk
 ```
 
 ## Cập nhật trong ứng dụng
