@@ -1,7 +1,7 @@
 ﻿# Hướng dẫn phát hành AuraFlix Mobile
 
 > Quy trình chuẩn để đóng gói, phát hành và kiểm tra một bản AuraFlix Mobile mới.
-> Cập nhật lần cuối: **30/11/2026** · Bản hiện tại: **v1.3.0**
+> Cập nhật lần cuối: **30/11/2026** · Bản hiện tại: **v1.3.1**
 >
 > Bản công khai của hướng dẫn phát hành. Bản gốc nằm trong repo nguồn (riêng tư)
 > tại `docs/RELEASE_GUIDE_MOBILE.md`.
@@ -20,7 +20,7 @@ AuraFlix Mobile dùng **repo nguồn** và **repo phát hành** tách riêng v�
 | API OTA | `https://api.github.com/repos/haokiet97/auraflix_mobile_release/releases/latest` |
 | Package | `com.auraflix.mobile` |
 | Module build | `:mobile` (dùng chung `:shared`) |
-| Keystore hiện tại | debug keystore (bản phát hành nội bộ) |
+| Keystore hiện tại | release keystore riêng (`keystore/auraflix-release.jks`) |
 
 Luồng phát hành:
 
@@ -170,9 +170,9 @@ adb logcat -c
 adb logcat -d | Select-String "FATAL|AndroidRuntime"
 ```
 
-> Bản release hiện ký bằng **debug keystore**. Nếu phát hành công khai, hãy tạo keystore
-> riêng, cấu hình `signingConfigs` và **sao lưu keystore**. Đổi khoá sẽ khiến Android
-> từ chối nâng cấp tại chỗ (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`).
+> Bản release được ký bằng **release keystore riêng** (cấu hình qua `keystore.properties`, không commit).
+> Phải sao lưu keystore + mật khẩu. Đổi khoá sẽ khiến Android từ chối nâng cấp tại chỗ
+> (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`) — phải gỡ app trước khi cài.
 
 ### Bước 4 — Đổi tên APK và tạo checksum
 

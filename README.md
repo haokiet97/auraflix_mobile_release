@@ -12,6 +12,7 @@ APK chính thức cho **điện thoại Android** của AuraFlix (cài song song
 
 | Phiên bản | APK | Dung lượng |
 |---|---|---|
+| 1.3.1 | `AuraFlixMobile-1.3.1.apk` | 3.17 MB |
 | 1.3.0 | `AuraFlixMobile-1.3.0.apk` | 3.16 MB |
 | 1.2.0 | `AuraFlixMobile-1.2.0.apk` | 3.16 MB |
 | 1.1.0 | `AuraFlixMobile-1.1.0.apk` | 3.13 MB |
@@ -20,25 +21,25 @@ APK chính thức cho **điện thoại Android** của AuraFlix (cài song song
 | 1.0.1 | `AuraFlixMobile-1.0.1.apk` | 3.07 MB |
 | 1.0.0 | `AuraFlixMobile-1.0.0.apk` | 3.07 MB |
 
-## Có gì mới ở v1.3.0
+## Có gì mới ở v1.3.1
 
-- **Tự kết nối lại TV đã lưu khi mở app** bằng token; không hỏi PIN nếu thiết bị còn trong danh sách.
-- **Nhớ nhiều TV**, màn *Kết nối TV* có mục **TV đã lưu** để chọn lại hoặc xoá.
-- TV đổi IP: tự quét LAN và khớp theo ID thiết bị.
-- TV xoá thiết bị/đổi PIN: báo rõ và cho nhập PIN lại.
-- Sửa lỗi nhập IP thủ công (`/info` luôn trả rỗng trước đây).
-- Xem chi tiết: [`docs/RELEASE_NOTES_v1.3.0.md`](docs/RELEASE_NOTES_v1.3.0.md) và [`CAST.md`](CAST.md)
+- **Ký bằng release keystore riêng** thay cho debug keystore; giảm cảnh báo “debug certificate”.
+- Giữ nguyên tính năng v1.3.0: tự kết nối lại TV, nhớ nhiều TV, quản lý TV đã lưu.
+- **Phải gỡ app cũ trước khi cài** vì đổi chữ ký; dữ liệu cục bộ sẽ mất.
+- Xem chi tiết: [`docs/RELEASE_NOTES_mobile_v1.3.1.md`](docs/RELEASE_NOTES_mobile_v1.3.1.md) và [`CAST.md`](CAST.md)
 
 ## Cài đặt
 
 1. Tải APK ở mục **Releases**.
-2. Mở tệp trên điện thoại; nếu bị chặn, bật *Cài đặt → Bảo mật → Cài đặt ứng dụng không rõ nguồn gốc*.
-3. Cài đè để giữ nguyên lịch sử xem và yêu thích.
+2. **Nếu đang dùng bản cũ (debug key): gỡ app AuraFlix Mobile trước.** Bản v1.3.1 đổi chữ ký nên không cài đè được; dữ liệu cục bộ sẽ mất.
+3. Mở tệp trên điện thoại; nếu bị chặn, bật *Cài đặt → Bảo mật → Cài đặt ứng dụng không rõ nguồn gốc*.
+4. Từ v1.3.1 trở đi, các bản sau cài đè giữ nguyên dữ liệu.
 
 Hoặc qua ADB:
 
 ```bash
-adb install -r AuraFlixMobile-1.3.0.apk
+adb uninstall com.auraflix.mobile   # chỉ cần khi nâng từ bản debug key
+adb install AuraFlixMobile-1.3.1.apk
 ```
 
 ## Cập nhật trong ứng dụng
@@ -48,7 +49,7 @@ xác thực SHA-256 rồi mở trình cài đặt hệ thống.
 
 - Package: `com.auraflix.mobile`
 - Yêu cầu: Android 5.0 (API 21) trở lên
-- Ký bằng debug keystore (bản phát hành nội bộ)
+- Ký bằng release keystore riêng (không dùng debug key)
 
 ## Lưu ý
 
